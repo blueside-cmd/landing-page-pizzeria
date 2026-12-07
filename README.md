@@ -243,11 +243,48 @@ Revisión realizada en diciembre de 2026 sobre **Chromium (Microsoft Edge 158 he
 
 ---
 
-## 9. Checklist de verificación
+## 9. Revisión funcional del JavaScript
+
+Revisión realizada en diciembre de 2026 sobre **Chromium (Microsoft Edge 158)** sirviendo el sitio en local. Se usaron datos ficticios y se reemplazó `window.open` por una función de prueba para capturar la URL de WhatsApp: **no se abrió WhatsApp ni se envió ningún mensaje real**.
+
+### 9.1 Pruebas realizadas
+
+| Área | Casos comprobados | Resultado |
+| --- | --- | --- |
+| Menú móvil (390 px) | Abrir/cerrar, `Escape` con retorno de foco, clic fuera, los 4 enlaces, CTA «Pedir ahora», logo y cambio a escritorio | Correcto |
+| Navegación de escritorio | 4 enlaces con destino existente, salto a la sección y `aria-current` del scrollspy | Correcto |
+| Botones de pedido | Los 7 botones (6 pizzas + combo): producto seleccionado, resumen, imagen, anuncio, resaltado y total | Correcto |
+| Botón de promoción | «Pedir este combo» en `#promociones`: selecciona el combo, muestra $46.900 y domicilio gratis | Correcto |
+| Validación | Envío vacío, nombre corto/largo, teléfono inválido, producto vacío, cantidad vacía/0/21/1,5, dirección corta/larga y modalidad sin elegir | Correcto |
+| Dirección condicional | Domicilio visible y obligatorio; recoger la oculta, quita `required` y limpia el error; al volver reaparece con su valor | Correcto |
+| Mensaje de WhatsApp | Domicilio con notas, recoger sin dirección, domicilio gratis desde $60.000 y combo; acentos, emoji y URL codificada | Correcto |
+| Respaldo de WhatsApp | `window.open` devuelve `null` o lanza una excepción; se muestra el enlace alternativo con el pedido | Correcto |
+| Consola | Errores y advertencias después de todas las interacciones | 0 |
+
+Los importes comprobados fueron: Margarita $29.000, Pepperoni $33.000, Hawaiana $33.000, Cuatro Quesos $37.000, Carnes $40.000 y Vegetariana $32.000 con domicilio; combo $46.900. Un pedido de 3 margaritas ($72.000) y el combo mostraron domicilio «Gratis».
+
+### 9.2 Correcciones aplicadas
+
+1. **Teléfono inválido truncado** — en `public/js/script.js`, `normalizePhone()` terminaba con `.slice(0, 10)`. Un número de 11 dígitos, o de 12 sin el prefijo 57, pasaba la validación y el mensaje se generaba con los primeros 10 dígitos, cambiando el número sin avisar. Ahora solo se quita el prefijo 57 cuando hay exactamente 12 dígitos; en cualquier otro caso se conservan todos y la expresión regular los rechaza.
+2. **El menú móvil no cerraba al pulsar el logo** — los manejadores de cierre solo se aplicaban a los enlaces de `#site-nav`. Al pulsar el logo (`.brand`), la página navegaba a `#inicio` pero el menú seguía abierto y el scroll del fondo bloqueado. Ahora todos los enlaces de `.site-header` cierran el menú; se mantienen los enlaces de navegación, el CTA y el logo.
+
+### 9.3 Comprobaciones pendientes
+
+- **Envío real por WhatsApp:** no se realizó a propósito. Antes de publicar hay que probar el flujo con el número definitivo y confirmar que WhatsApp abre el mensaje con el texto correcto.
+- **Apertura real de la pestaña:** el bloqueo y la excepción de `window.open` se simularon; no se probaron con el bloqueador de ventanas emergentes de un navegador real.
+- **Dispositivos y navegadores:** no se probó en Safari (iOS/macOS), Firefox, Samsung Internet ni en un teléfono físico; solo Chromium en escritorio.
+- **Teclado y lector de pantalla:** no se verificó la navegación completa con Tab, el teclado en pantalla ni el anuncio de `aria-live` en un lector real.
+- **Pruebas automatizadas:** las comprobaciones se hicieron con scripts puntuales en el navegador; el proyecto no incluye una suite E2E ni CI.
+
+---
+
+## 10. Checklist de verificación
 
 - [ ] Los enlaces del menú y del footer llevan a cada sección.
 - [ ] El menú móvil abre/cierra con botón, clic fuera y `Escape`.
+- [ ] El menú móvil se cierra al pulsar el logo, los enlaces y el CTA.
 - [ ] Las tarjetas del menú y el combo seleccionan el producto correcto.
+- [ ] Un teléfono de 11 dígitos muestra error y no abre WhatsApp.
 - [ ] Domicilio muestra la dirección; «Recoger» la oculta y no la exige.
 - [ ] El total cambia con cantidad, producto y modalidad.
 - [ ] El envío con errores marca campos y enfoca el primero.
@@ -258,7 +295,7 @@ Revisión realizada en diciembre de 2026 sobre **Chromium (Microsoft Edge 158 he
 
 ---
 
-## 10. Notas técnicas
+## 11. Notas técnicas
 
 - No hay cookies, analítica, autenticación, base de datos, pagos ni APIs externas.
 - El único enlace saliente relevante es WhatsApp (`wa.me`) y Google Maps.

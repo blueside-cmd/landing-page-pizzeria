@@ -103,7 +103,7 @@
       document.body.classList.add('nav-open');
     });
 
-    siteNav.querySelectorAll('a').forEach((link) => {
+    document.querySelectorAll('.site-header a').forEach((link) => {
       link.addEventListener('click', () => closeNav());
     });
 
@@ -251,11 +251,12 @@
     return Number.isInteger(value) ? value : NaN;
   };
   const normalizePhone = () => {
-    let digits = phoneInput.value.replace(/\D/g, '');
+    const digits = phoneInput.value.replace(/\D/g, '');
     if (digits.length === 12 && digits.startsWith('57')) {
-      digits = digits.slice(2);
+      return digits.slice(2);
     }
-    return digits.slice(0, 10);
+    // No truncar números inválidos: 11 dígitos deben fallar la validación.
+    return digits;
   };
 
   const setFieldError = (key, message) => {
