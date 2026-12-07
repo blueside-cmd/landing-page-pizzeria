@@ -203,7 +203,47 @@ Pendiente al publicar: reemplazar el dominio `retropizza.example` en canonical, 
 
 ---
 
-## 8. Checklist de verificación
+## 8. Revisión responsive
+
+Revisión realizada en diciembre de 2026 sobre **Chromium (Microsoft Edge 158 headless)** midiendo el DOM a distintos anchos. En móvil se usó un iframe con ancho CSS exacto: la opción `--window-size` de Edge headless no siempre fija el ancho de layout y produce capturas recortadas, así que no se usó como referencia.
+
+### 8.1 Comprobaciones realizadas
+
+| Ancho revisado | Menú | Navegación | Resultado |
+| --- | --- | --- | --- |
+| 1440, 1200, 1081, 1080, 1025 px | 3 columnas | Horizontal | Sin desbordamiento |
+| 1024, 901 px | 2 columnas | Horizontal | Sin desbordamiento |
+| 900, 821, 820, 768, 701, 700, 601 px | 2 columnas | Hamburguesa | Sin desbordamiento |
+| 600, 401, 400, 390, 360, 320 px | 1 columna | Hamburguesa | Sin desbordamiento |
+
+- **Media queries:** se comprobaron los límites de 1080, 1024, 900, 820, 700, 600 y 400 px, incluyendo los valores inmediatamente anterior y posterior a cada corte (por ejemplo 901/900 y 601/600).
+- **Desbordamiento horizontal:** `scrollWidth` se mantuvo dentro del ancho visible en las 20 resoluciones probadas; no aparece scroll lateral en ningún tamaño.
+- **Imágenes:** el héroe usa `srcset` de 640/960 px y `sizes`, conserva la proporción 4:5 y se muestra a 333 × 414 px en 390 px y 262 × 324 px en 320 px. Las fotos de las tarjetas mantienen 4:3 y todas cargan sin deformarse.
+- **Tarjetas:** pasan de 3 a 2 y a 1 columna sin solaparse; el ancho útil va de 273 px (320 px) a 381 px (1440 px). Los textos largos y los botones permanecen dentro de la tarjeta.
+- **Menú hamburguesa:** visible desde 900 px hacia abajo. Abre y cierra con el botón, con clic fuera y con `Escape`; actualiza `aria-expanded`, bloquea el scroll del fondo y no genera desbordamiento interno. Los enlaces miden 53 px de alto y el CTA 51 px.
+- **Legibilidad:** el cuerpo y la navegación usan 16 px; las etiquetas del formulario, 13,4 px. Los textos de contenido no bajan de 11,2 px; el sello decorativo del héroe usa 9,2 px y está marcado como `aria-hidden`. Los títulos no se cortan ni se superponen.
+- **Controles:** los botones de las tarjetas miden 44 px de alto; los campos del formulario, entre 50 y 55 px; las tarjetas de opción (domicilio/recoger), 64 px. Todos son cómodos para tocar y mantienen el foco visible.
+- **Formulario:** en 320 px los campos y el resumen se apilan a una columna, la dirección condicional no rompe el layout y el botón de envío puede ocupar dos líneas sin desbordarse.
+- **Consola y auditoría:** sin errores de JavaScript; Lighthouse final con **100** en accesibilidad, buenas prácticas y SEO.
+
+### 8.2 Correcciones aplicadas
+
+1. **Barra superior en móvil:** la regla `.topbar-middle { display: none }` del breakpoint de 700 px perdía frente a `.topbar-inner p`, por lo que el texto seguía visible y comprimía la barra. Se ajustó el selector a `.topbar .topbar-middle`, con la especificidad necesaria para ocultarlo. En 390 px la barra pasó de 60,5 px a 37 px de alto y dejó espacio al aviso del combo.
+2. **Zoom automático en iOS:** los campos usaban `font-size: 0.94rem` (15,04 px). Safari en iOS amplía la página al enfocar un control de menos de 16 px, lo que rompe la sensación de app y obliga a alejar el zoom. Se subió a `1rem`; el cambio no altera la estética y los campos quedaron en 16 px.
+3. **Salto del título del héroe:** se agruparon las líneas con `.hero-title-line` para que «El buen sabor» y «de moda.» mantengan la composición de tres líneas en móvil y no quede una palabra huérfana. En escritorio el texto sigue exactamente igual.
+
+### 8.3 Comprobaciones no realizadas
+
+- **Dispositivos físicos:** no se probó en un iPhone, iPad ni Android reales; las mediciones son de Chromium en escritorio.
+- **Navegadores:** no se verificó en Safari (macOS/iOS), Firefox, Samsung Internet ni navegadores integrados de apps. Solo Chromium.
+- **Interacciones táctiles reales:** no se probó el teclado en pantalla, el cambio de orientación, el gesto de zoom ni el desplazamiento con el dedo.
+- **Zoom de texto al 200 %** y lectores de pantalla: no se auditaron en esta revisión.
+- **Redes lentas y modo offline:** no se simularon condiciones de conexión.
+- **Capturas móviles de Edge headless:** se descartaron porque el ancho de layout no coincide de forma fiable con `--window-size`; la comprobación móvil se hizo por medición del DOM en iframes de ancho exacto.
+
+---
+
+## 9. Checklist de verificación
 
 - [ ] Los enlaces del menú y del footer llevan a cada sección.
 - [ ] El menú móvil abre/cierra con botón, clic fuera y `Escape`.
@@ -218,7 +258,7 @@ Pendiente al publicar: reemplazar el dominio `retropizza.example` en canonical, 
 
 ---
 
-## 9. Notas técnicas
+## 10. Notas técnicas
 
 - No hay cookies, analítica, autenticación, base de datos, pagos ni APIs externas.
 - El único enlace saliente relevante es WhatsApp (`wa.me`) y Google Maps.
