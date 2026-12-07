@@ -1,5 +1,5 @@
 # Retro Pizza — imagen estática servida con Caddy
-FROM caddy:2.9-alpine
+FROM caddy:2.11-alpine
 
 # Configuración del servidor
 COPY Caddyfile /etc/caddy/Caddyfile

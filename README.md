@@ -58,18 +58,26 @@ Abre <http://localhost:8080>. La configuración escucha en `PORT` y usa `8080` p
 
 ## 3. Despliegue en Railway
 
-1. Sube el proyecto a un repositorio de GitHub.
-2. En Railway: **New Project → Deploy from GitHub repo**.
-3. Railway detecta el `Dockerfile`. No necesitas variables adicionales: la plataforma inyecta `PORT`.
-4. En **Settings → Networking**, pulsa **Generate Domain**.
-5. Comprueba `https://tu-dominio/healthz`; debe responder `ok`.
+El proyecto está pensado para desplegarse como un contenedor Docker. No necesita build de Node, base de datos, variables de entorno propias ni secretos.
 
-Notas:
+### 3.1 Pasos
+
+1. Sube el proyecto a un repositorio de GitHub.
+2. En Railway: **New Project → Deploy from GitHub repo** y selecciona el repositorio.
+3. Railway detecta el `Dockerfile` y construye la imagen. No configures un *build command* ni un *start command*.
+4. No añadas variables de entorno: Railway inyecta `PORT` y Caddy lo lee con `:{$PORT:8080}`. Si quieres forzar un puerto concreto, define `PORT` en **Variables**, pero no es necesario.
+5. En **Settings → Networking**, pulsa **Generate Domain**.
+6. Comprueba `https://tu-dominio/healthz`; debe responder `ok` con estado `200`.
+7. Revisa los logs del despliegue: Caddy debe arrancar sin errores y las peticiones a `/`, `/css/styles.css`, `/js/script.js` e `/img/...` deben devolver `200`.
+
+### 3.2 Notas de configuración
 
 - Caddy sirve el contenido de `/srv` y desactiva `auto_https` porque Railway termina TLS en su borde. No actives HTTPS dentro del contenedor.
 - `/healthz` está disponible para el healthcheck de Railway.
-- Las imágenes y tipografías se sirven con caché de 30 días; CSS/JS se revalidan cada hora y el HTML siempre se revalida.
-- Las rutas inexistentes devuelven 404. La navegación interna usa anclas (`#seccion`), así que no depende de rutas del servidor.
+- Las imágenes y tipografías se sirven con caché de 30 días; CSS/JS se revalidan cada hora y el HTML siempre se revalida. Si reemplazas una imagen conservando el nombre, los clientes que ya la visitaron pueden ver la versión anterior durante ese periodo; usa un nombre nuevo o purga la caché.
+- Las rutas inexistentes devuelven 404. La navegación interna usa anclas (`#seccion`), así que no depende de rutas del servidor ni de una configuración de SPA.
+- La imagen base está fijada a `caddy:2.11-alpine` (serie 2.11, mantenida a diciembre de 2026). Revisa si hay una 2.x más reciente antes de publicar y reconstruye la imagen.
+- El proyecto no incluye `railway.json`: Railway usa la detección automática del `Dockerfile`. Si necesitas fijar el healthcheck o la política de reinicio, puedes añadirlo más adelante.
 
 ---
 
@@ -128,7 +136,7 @@ Los tres testimonios y la calificación `4,8/5` son ficticios y están marcados 
 
 ## 5. Imágenes: qué reemplazar
 
-Todas las imágenes finales están en `public/img` y se sirven en **WebP** (el logo y el favicon son PNG/SVG). Las fotografías son **provisionales de stock**; lo ideal es reemplazarlas por fotografía propia del local y de los productos, manteniendo nombres, proporciones y pesos bajos.
+Todas las imágenes finales están en `public/img` y se sirven en **WebP** (el logo y el favicon son PNG/SVG). La vista previa social es la excepción: usa JPEG para que WhatsApp, Facebook y LinkedIn la procesen de forma fiable. Las fotografías son **provisionales de stock**; lo ideal es reemplazarlas por fotografía propia del local y de los productos, manteniendo nombres, proporciones y pesos bajos.
 
 | Archivo | Uso | Sugerencia de reemplazo |
 | --- | --- | --- |
@@ -145,16 +153,16 @@ Todas las imágenes finales están en `public/img` y se sirven en **WebP** (el l
 | `galeria-masa.webp` | Galería, masa (4:3) | Foto de bolas de masa fermentando. |
 | `galeria-amigos.webp` | Galería, mesa (3:4) | Foto de clientes compartiendo (con consentimiento). |
 | `logo.png` | Logo del header (780×200) | Logo definitivo en PNG con fondo transparente o SVG. |
-| `og-image.webp` | Vista previa social (1200×630) | Composición con logo, eslogan y foto real. |
+| `og-image.jpg` | Vista previa social (1200×630) | Composición con logo, eslogan y foto real. Se usa JPEG para máxima compatibilidad; `og-image.webp` se conserva como fuente. |
 | `favicon.svg` | Icono del navegador | Isotipo de la marca. |
 
 Recomendaciones:
 
-- Exporta en WebP con calidad 80–85 y ancho máximo de 1200 px.
+- Exporta las fotos en WebP con calidad 80–85 y ancho máximo de 1200 px; la imagen social debe ser JPEG.
 - Conserva los atributos `width` y `height` para evitar saltos de layout.
 - Actualiza los textos `alt` si cambia el contenido de la foto.
 - Si cambias las proporciones, ajusta los `aspect-ratio` en `styles.css`.
-- La carpeta `public/img/raw/` contiene fuentes sin optimizar y **no debe publicarse**; ya está en `.gitignore`.
+- Si guardas fuentes sin optimizar, usa `public/img/raw/`; esa carpeta **no se publica** y ya está excluida en `.gitignore` y `.dockerignore`.
 
 ### Créditos de las imágenes provisionales
 
@@ -171,7 +179,7 @@ Las fotografías se obtuvieron de **Unsplash** (Unsplash License) y **Wikimedia 
 
 Imágenes de **Unsplash** usadas como base para `hero.webp`, `margarita.webp`, `pepperoni.webp`, `carnes.webp`, `vegetariana.webp` y `galeria-amigos.webp`. Licencia: <https://unsplash.com/license>.
 
-`logo.png`, `og-image.webp` y `favicon.svg` son composiciones propias creadas para esta demo con tipografías libres (Shrikhand y Outfit, SIL Open Font License).
+`logo.png`, `og-image.jpg` (generado desde `og-image.webp`) y `favicon.svg` son composiciones propias creadas para esta demo con tipografías libres (Shrikhand y Outfit, SIL Open Font License).
 
 ---
 
@@ -195,6 +203,7 @@ Para probar sin un número real, usa el número de ejemplo y verifica que WhatsA
 - Enlace «Saltar al contenido», foco visible, navegación por teclado y cierre del menú móvil con `Escape`.
 - Etiquetas visibles en todos los campos, `aria-describedby` para ayudas y errores, y región `aria-live` para el estado del pedido.
 - Contraste revisado sobre la paleta; se respeta `prefers-reduced-motion`.
+- Auditoría Lighthouse en Chromium (escritorio): **Accesibilidad 97, Prácticas recomendadas 100 y SEO 100**. El único aviso es el contraste de los números decorativos `.benefit-num` (1,24:1): son `aria-hidden="true"` y puramente ornamentales, así que se mantienen para no alterar el diseño. Lighthouse no ejecutó la categoría de rendimiento.
 - Imágenes con `alt` descriptivo (decorativas con `alt=""`), `width`/`height`, `loading="lazy"` salvo el héroe.
 - Metadatos Open Graph/Twitter, canonical, `robots.txt`, `sitemap.xml` y JSON-LD de tipo `Restaurant`.
 - Tipografías locales con `font-display: swap` y precarga.
@@ -278,7 +287,90 @@ Los importes comprobados fueron: Margarita $29.000, Pepperoni $33.000, Hawaiana 
 
 ---
 
-## 10. Checklist de verificación
+## 10. Revisión final para despliegue en Railway
+
+Revisión estática y local realizada en diciembre de 2026. **No se desplegó el proyecto, no se creó ningún dominio y no se usaron credenciales.** El entorno no tenía Docker instalado, así que la imagen no se pudo construir. El `Caddyfile` sí se validó y se ejecutó con el binario oficial de Caddy 2.11.9 para Windows, y el sitio se sirvió con `python -m http.server` para comprobar rutas, recursos y enlaces.
+
+### 10.1 Dockerfile y Caddyfile
+
+| Elemento | Comprobación | Resultado |
+| --- | --- | --- |
+| Imagen base | `caddy:2.11-alpine`, imagen oficial de Caddy | Correcta |
+| Copia | `Caddyfile` a `/etc/caddy/Caddyfile` y `public` a `/srv` | Correcta |
+| Puerto | Caddy escucha en `:{$PORT:8080}`; Railway inyecta `PORT` y Caddy usa `8080` si no existe | Compatible |
+| TLS | `auto_https off`; Railway termina TLS en su borde | Correcto |
+| Salud | `respond /healthz "ok" 200` | Correcto |
+| Estático | `root * /srv`, `file_server`, `encode zstd gzip` | Correcto |
+| Cabeceras | `nosniff`, `SAMEORIGIN`, `strict-origin-when-cross-origin`, `Permissions-Policy`, `COOP` y sin `Server` | Correcto |
+| Caché | Imágenes/fuentes 30 días; CSS/JS 1 hora con revalidación; HTML `no-cache` | Correcto |
+| Contexto | `.dockerignore` excluye `.git`, `README.md`, `public/img/raw`, logs, `.env*`, editores, `node_modules` y compose locales | Corregido |
+| Rutas | Sin reescrituras; las rutas inexistentes devuelven 404; la navegación usa anclas | Correcto |
+| Validación | `caddy validate` con el binario oficial de Caddy 2.11.9 | Correcta |
+| Prueba local | Caddy 2.11.9 sirviendo `public` en el puerto 8099 | Correcta |
+
+- El contenedor no necesita variables de entorno propias. `PORT` es la única variable que Railway debe inyectar; no la fijes manualmente salvo que quieras forzar un puerto.
+- Se arrancó el `Caddyfile` sin modificar con `PORT=8098` y `/healthz` respondió `200` con `ok`, lo que confirma la sustitución de `PORT`. La prueba de archivos estáticos se hizo con una copia que apuntaba al directorio local `public`.
+- La imagen base está fijada a la serie 2.11. Conviene revisar si hay una 2.x más reciente antes de publicar y repetir el build.
+- No hay `HEALTHCHECK` en el Dockerfile; Railway puede usar `/healthz` como ruta de healthcheck. Si se prefiere, se puede añadir un `HEALTHCHECK` con `wget` en una revisión futura.
+
+### 10.2 Rutas, recursos y enlaces
+
+- `index.html` está en la raíz de `public`; CSS, JS e imágenes usan rutas relativas (`css/...`, `js/...`, `img/...`) y las fuentes se resuelven desde CSS con `../fonts/...`. Funcionan igual en `/` y en cualquier subdirectorio, sin depender del dominio.
+- Se comprobaron las **18 referencias locales** de `src`/`href` y la variante `hero-640.webp` de `srcset`; todos los archivos existen. Las dos fuentes se cargan desde `styles.css`.
+- Se sirvió el sitio en local y se solicitó cada recurso: HTML, CSS, JS, las 2 fuentes y todas las imágenes devolvieron `200`; la consola no mostró errores ni advertencias.
+- Los **22 enlaces internos** (`#...`) apuntan a IDs existentes. Los enlaces externos son WhatsApp, Google Maps y redes sociales; todos los que abren pestaña nueva llevan `rel="noopener noreferrer"`.
+- Se validó el `Caddyfile` con `caddy validate` y se ejecutó con Caddy 2.11.9 usando una copia que solo cambiaba `root` al directorio local `public` y el puerto a `8099`; el resto de la configuración era idéntica. `/healthz` devolvió `200` con `ok`, `/` e `/index.html` devolvieron `200` con `Cache-Control: no-cache`, CSS/JS `200` con `max-age=3600, must-revalidate`, imágenes y fuentes `200` con `max-age=2592000`, y una ruta inexistente devolvió `404`. También se comprobaron las cabeceras de seguridad, la ausencia de `Server` y la compresión gzip.
+
+### 10.3 Imágenes y SEO
+
+- La carpeta `public/img` contiene **16 archivos raster** (incluidas las dos variantes del héroe y las dos versiones de la imagen social) más el favicon SVG. Los `width`/`height` de las imágenes de contenido coinciden con sus dimensiones reales; la miniatura del resumen declara 72×72 y se recorta con `object-fit: cover`, así que no se deforma. Las tarjetas y la galería usan `loading="lazy"` y `decoding="async"`.
+- El héroe usa `srcset` de 640/960 px, `sizes`, `fetchpriority="high"` y un `preload` con `imagesrcset`/`imagesizes` para no descargar la variante equivocada en móvil.
+- La carpeta de imágenes suma unos **1,6 MB**. El archivo mayor es `servicio-01.webp` (250 KB, 960×1200); el resto está entre 11 y 156 KB. No se recomprimieron las fotos para no alterar su aspecto; la carga inicial es menor gracias al lazy loading.
+- `og-image.jpg` (1200×630, 136 KB) sustituye a `og-image.webp` en las metadatos sociales. Se eligió JPEG por compatibilidad con las vistas previas de WhatsApp, Facebook y LinkedIn; el WebP se conserva como fuente.
+- SEO básico: título de 42 caracteres, descripción de 154, un solo `h1`, canonical, Open Graph/Twitter, `robots.txt`, `sitemap.xml` y JSON-LD `Restaurant` válido. El dominio sigue siendo el marcador `retropizza.example`.
+
+### 10.4 Privacidad, credenciales y datos ficticios
+
+- No hay claves de API, tokens, contraseñas, archivos `.env`, cuentas ni servicios externos de datos. El sitio es estático y no envía información a ningún servidor: el pedido solo se compone en el navegador y se abre en WhatsApp.
+- No se encontraron metadatos EXIF en las imágenes ni información personal del desarrollador en los archivos publicados. La configuración local de Git contiene el nombre y correo del autor, pero no se copia a la imagen Docker ni se publica.
+- **Datos ficticios:** nombre e historia de Retro Pizza, precios, promoción, los tres testimonios (marcados «Opinión ficticia»), la calificación 4,8/5, el teléfono `+57 300 123 4567` / `573001234567`, la dirección `Cra. 45 #12-34`, el horario, las redes sociales y el dominio `retropizza.example`. La interfaz y este README los identifican como ejemplos.
+- El número de WhatsApp es un marcador. Aunque el sitio lo etiqueta como ficticio, `3001234567` tiene formato real y podría pertenecer a un tercero: reemplázalo antes de publicar.
+
+### 10.5 Correcciones aplicadas
+
+1. **Vista previa social en WebP** — `og:image` y `twitter:image` apuntaban a `og-image.webp`. Algunos rastreadores de WhatsApp, Facebook y LinkedIn no procesan WebP de forma fiable. Se generó `og-image.jpg` (1200×630, JPEG q85), se actualizaron las tres referencias (Open Graph, Twitter y JSON-LD) y se añadieron `og:image:type` y `twitter:image:alt`.
+2. **Precarga del héroe** — el `preload` descargaba siempre `hero.webp` (960 px) aunque el `srcset` eligiera `hero-640.webp` en móvil. Se añadieron `imagesrcset`, `imagesizes` y `fetchpriority="high"` para que la precarga coincida con la imagen que usará el navegador.
+3. **Contexto de Docker** — `.dockerignore` no excluía `.env`, `.env.*`, `.vscode`, `.idea`, `node_modules` ni `docker-compose*.yml`. Aunque el Dockerfile solo copia `Caddyfile` y `public`, se añadieron para evitar que archivos locales o secretos entren en el contexto de build.
+4. **Imagen base desactualizada** — el `Dockerfile` usaba `caddy:2.9-alpine`, publicada en febrero de 2025. Se actualizó a `caddy:2.11-alpine`, la serie mantenida a diciembre de 2026 (última versión 2.11.9).
+
+### 10.6 Comprobaciones pendientes
+
+- **Build y ejecución reales de Docker:** no se ejecutaron `docker build` ni `docker run` porque Docker no está instalado en el entorno. Hay que construir la imagen y comprobar que Caddy arranca con `PORT` y sirve `/healthz` dentro del contenedor.
+- **Caddy dentro de la imagen:** el `Caddyfile` se validó y ejecutó con el binario oficial 2.11.9 para Windows, pero no con la variante Alpine de la imagen. La sintaxis es la misma; falta repetir la prueba en el contenedor.
+- **Railway:** no se creó el proyecto, no se generó un dominio y no se probó el healthcheck ni el enrutado de Railway. No se usaron credenciales.
+- **Dominio real:** canonical, `og:url`, `og:image`, `twitter:image`, JSON-LD, `robots.txt` y `sitemap.xml` siguen usando `retropizza.example`. Deben actualizarse con el dominio definitivo; no se inventó una URL.
+- **WhatsApp real:** no se abrió WhatsApp ni se envió ningún mensaje. Falta probar con el número definitivo y con el bloqueador de ventanas emergentes real.
+- **Vistas previas sociales:** no se pasó la URL por los depuradores de Facebook, WhatsApp o LinkedIn porque no hay dominio público.
+- **Caché y cabeceras en Railway:** se comprobaron contra Caddy 2.11.9 en local, pero no a través del borde de Railway; falta verificarlas con el dominio generado.
+- **Navegadores y dispositivos:** siguen pendientes Safari/iOS, Firefox, Samsung Internet y las pruebas físicas, igual que en las secciones 8 y 9.
+
+### 10.7 Checklist antes de publicar
+
+- [ ] Reemplazar `retropizza.example` en `index.html` (canonical, OG, Twitter, JSON-LD), `robots.txt` y `sitemap.xml`.
+- [ ] Reemplazar el número de WhatsApp en `script.js` y en todos los enlaces `wa.me` del HTML.
+- [ ] Reemplazar teléfono, dirección, horario, redes y textos de ejemplo.
+- [ ] Reemplazar los testimonios ficticios o eliminar la sección.
+- [ ] Reemplazar las imágenes provisionales y regenerar `og-image.jpg` si cambia la composición.
+- [ ] Decidir si el sitio se indexa: si es una demo, añadir `noindex` o `Disallow: /` hasta tener datos reales.
+- [ ] Construir la imagen y probar dentro del contenedor `/healthz`, una ruta 404 y las cabeceras.
+- [ ] Generar el dominio en Railway y repetir la comprobación de HTTPS, cabeceras y caché.
+- [ ] Probar el pedido completo por WhatsApp con el número definitivo.
+
+**Resultado:** el proyecto está preparado técnicamente para desplegarse en Railway. El `Caddyfile` está validado y probado con Caddy 2.11.9, las rutas y los recursos cargan, no hay secretos y el sitio es estático. La imagen Docker no se pudo construir porque el entorno no tiene Docker; antes de publicar hay que construirla, reemplazar el dominio, el WhatsApp y los datos ficticios, y probar el pedido real.
+
+---
+
+## 11. Checklist de verificación
 
 - [ ] Los enlaces del menú y del footer llevan a cada sección.
 - [ ] El menú móvil abre/cierra con botón, clic fuera y `Escape`.
@@ -295,7 +387,7 @@ Los importes comprobados fueron: Margarita $29.000, Pepperoni $33.000, Hawaiana 
 
 ---
 
-## 11. Notas técnicas
+## 12. Notas técnicas
 
 - No hay cookies, analítica, autenticación, base de datos, pagos ni APIs externas.
 - El único enlace saliente relevante es WhatsApp (`wa.me`) y Google Maps.

@@ -1,5 +1,11 @@
 .git
 .gitignore
 README.md
+.env
+.env.*
+.vscode
+.idea
+node_modules
+docker-compose*.yml
 public/img/raw
 **/*.log
