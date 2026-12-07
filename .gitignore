@@ -1,0 +1,25 @@
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Dependencias y artefactos (el sitio no las necesita)
+node_modules/
+dist/
+*.log
+
+# Fuentes de imagen sin optimizar (no se publican)
+public/img/raw/
+
+# Configuraciones locales de Docker
+docker-compose.override.yml

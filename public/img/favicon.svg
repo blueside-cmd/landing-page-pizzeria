@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Retro Pizza">
+  <rect width="64" height="64" rx="15" fill="#C62828"/>
+  <circle cx="32" cy="32" r="26" fill="none" stroke="#FFF3DF" stroke-width="2"/>
+  <path d="M18 17a21 21 0 0 1 28 0L32 55Z" fill="#FFF3DF" stroke="#292421" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M17.5 16.5a21.5 21.5 0 0 1 29 0l-2 5a16 16 0 0 0-25 0Z" fill="#F2B544" stroke="#292421" stroke-width="3" stroke-linejoin="round"/>
+  <circle cx="28.5" cy="31" r="3.2" fill="#C62828"/>
+  <circle cx="38" cy="35" r="2.6" fill="#C62828"/>
+  <circle cx="31" cy="42" r="2.2" fill="#C62828"/>
+</svg>

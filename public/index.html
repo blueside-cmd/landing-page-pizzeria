@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="es-CO" class="no-js">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Retro Pizza | Pizzas artesanales en Bogotá</title>
+  <meta name="description" content="Pizzas artesanales de masa madre fermentada 48 horas y horneadas en piedra. Pide en el local o a domicilio por WhatsApp. El buen sabor nunca pasa de moda.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#C62828">
+  <meta name="author" content="Retro Pizza">
+  <link rel="canonical" href="https://retropizza.example/">
+
+  <!-- Open Graph y Twitter Card. Reemplaza el dominio por el real al publicar. -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:site_name" content="Retro Pizza">
+  <meta property="og:title" content="Retro Pizza | El buen sabor nunca pasa de moda">
+  <meta property="og:description" content="Masa madre 48 h, ingredientes frescos y horno de piedra. Pizzas artesanales para comer en el local o pedir por WhatsApp.">
+  <meta property="og:url" content="https://retropizza.example/">
+  <meta property="og:image" content="https://retropizza.example/img/og-image.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pizza artesanal de Retro Pizza con el eslogan El buen sabor nunca pasa de moda.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Retro Pizza | El buen sabor nunca pasa de moda">
+  <meta name="twitter:description" content="Pizzas artesanales de masa madre, horno de piedra y pedidos fáciles por WhatsApp.">
+  <meta name="twitter:image" content="https://retropizza.example/img/og-image.webp">
+
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/shrikhand-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/outfit-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="img/hero.webp" as="image" type="image/webp">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Datos estructurados de ejemplo. Actualiza teléfono, dirección, redes y dominio. -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Retro Pizza",
+    "description": "Pizzería artesanal ficticia de Bogotá especializada en pizzas de masa madre fermentada 48 horas y horneadas en piedra.",
+    "url": "https://retropizza.example/",
+    "logo": "https://retropizza.example/img/logo.png",
+    "image": ["https://retropizza.example/img/og-image.webp"],
+    "telephone": "+57 300 123 4567",
+    "priceRange": "$$",
+    "servesCuisine": ["Pizza", "Italiana"],
+    "currenciesAccepted": "COP",
+    "paymentAccepted": "Efectivo, tarjeta",
+    "hasMenu": "https://retropizza.example/#menu",
+    "acceptsReservations": "False",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Cra. 45 #12-34",
+      "addressLocality": "Bogotá",
+      "addressRegion": "Cundinamarca",
+      "postalCode": "111111",
+      "addressCountry": "CO"
+    },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday"], "opens": "12:00", "closes": "22:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday", "Saturday"], "opens": "12:00", "closes": "23:00" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": "Sunday", "opens": "12:00", "closes": "21:00" }
+    ],
+    "sameAs": [
+      "https://www.instagram.com/",
+      "https://www.facebook.com/",
+      "https://www.tiktok.com/"
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <svg xmlns="http://www.w3.org/2000/svg" class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></symbol>
+    <symbol id="i-whatsapp" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.05-.52-.099-.148-.669-1.611-.916-2.206-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6A19.79 19.79 0 012.12 4.18 2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1116 0z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+    <symbol id="i-instagram" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+    <symbol id="i-facebook" viewBox="0 0 24 24"><path d="M14 22v-8h2.9l.4-3.3H14V8.6c0-1 .3-1.6 1.7-1.6h1.7V4.1c-.3 0-1.4-.1-2.6-.1-2.6 0-4.4 1.6-4.4 4.5v2.2H7.5V14h2.9v8H14z"/></symbol>
+    <symbol id="i-tiktok" viewBox="0 0 24 24"><path d="M16.6 6.3a5.9 5.9 0 01-1.3-3.4h-3.1v12a2.55 2.55 0 11-2.6-2.5c.25 0 .5.03.74.1V9.3a5.72 5.72 0 00-.74-.05A5.77 5.77 0 0015.3 15V9.2a8.9 8.9 0 005.1 1.6V7.7a5.8 5.8 0 01-3.8-1.4z"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M11 20A7 7 0 019.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></symbol>
+    <symbol id="i-wheat" viewBox="0 0 24 24"><path d="M12 22V3M12 6c0-2 1.5-3.5 3.5-4v4M12 6c0-2-1.5-3.5-3.5-4v4M12 11c0-2 1.5-3.5 3.5-4v4M12 11c0-2-1.5-3.5-3.5-4v4M12 16c0-2 1.5-3.5 3.5-4v4M12 16c0-2-1.5-3.5-3.5-4v4"/></symbol>
+    <symbol id="i-scooter" viewBox="0 0 24 24"><circle cx="6" cy="18" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 18h7l2-9h3M9 9h4M15 5h3"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9M4 9h16v11H4zM9 20v-5h6v5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></symbol>
+    <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 118 0v3"/></symbol>
+  </svg>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <p><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg> Masa madre · Horno de piedra</p>
+      <p class="topbar-middle"><svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-pin"></use></svg> Domicilios en Bogotá · Lun a Dom</p>
+      <a href="#promociones"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg> Combo Dúo Retro: $46.900</a>
+    </div>
+  </div>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio">
+        <img src="img/logo.png" width="780" height="200" alt="Retro Pizza">
+      </a>
+
+      <nav class="site-nav" id="site-nav" aria-label="Navegación principal">
+        <ul class="nav-list">
+          <li><a class="nav-link" href="#inicio" aria-current="page">Inicio</a></li>
+          <li><a class="nav-link" href="#menu">Menú</a></li>
+          <li><a class="nav-link" href="#promociones">Promociones</a></li>
+          <li><a class="nav-link" href="#contacto">Contacto</a></li>
+        </ul>
+        <a class="btn btn--primary nav-mobile-cta" href="#pedido">
+          Pedir ahora
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--primary header-cta" href="#pedido">
+          Pedir ahora
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Abrir menú">
+          <span class="nav-toggle-box" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- ==================== HERO ==================== -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero-deco" aria-hidden="true">
+        <svg class="deco-star deco-star--2" viewBox="0 0 100 100"><path d="M50 2l10 30 31 2-24 20 8 31-25-17-25 17 8-31L9 34l31-2z"/></svg>
+        <svg class="deco-star deco-star--3" viewBox="0 0 100 100"><path d="M50 2l10 30 31 2-24 20 8 31-25-17-25 17 8-31L9 34l31-2z"/></svg>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+            Pizzería artesanal · Bogotá
+          </p>
+          <h1 id="hero-title"><span class="hero-title-line">El buen sabor</span> <span class="highlight">nunca pasa</span> <span class="hero-title-line">de moda.</span></h1>
+          <p class="hero-lead">Masa madre fermentada 48 horas, ingredientes frescos y un golpe de horno de piedra. Pizzas con alma retro, para comer aquí o pedir a domicilio.</p>
+          <div class="hero-actions">
+            <a class="btn btn--outline btn--lg" href="#menu">
+              Ver menú
+              <svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </a>
+            <a class="btn btn--primary btn--lg" href="#pedido">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+              Pedir ahora
+            </a>
+          </div>
+          <ul class="hero-trust">
+            <li class="hero-rating">
+              <span class="rating-stars" role="img" aria-label="Calificación 4,8 de 5 en reseñas de ejemplo">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+              </span>
+              <span><strong>4,8/5</strong> · reseñas de ejemplo</span>
+            </li>
+            <li><svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg> Masa 48 h</li>
+            <li><svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg> Horno de piedra</li>
+          </ul>
+        </div>
+
+        <div class="hero-visual reveal" style="--reveal-delay: 120ms">
+          <div class="hero-sunburst" aria-hidden="true"></div>
+          <div class="hero-photo">
+            <img src="img/hero.webp" srcset="img/hero-640.webp 640w, img/hero.webp 960w" sizes="(max-width: 620px) 88vw, (max-width: 980px) 70vw, 520px" width="960" height="1200" alt="Manos compartiendo una pizza artesanal recién horneada sobre una tabla de madera." fetchpriority="high" decoding="async">
+          </div>
+          <div class="hero-badge" aria-hidden="true">
+            <svg viewBox="0 0 120 120">
+              <defs>
+                <path id="badge-circle" d="M60,60 m-43,0 a43,43 0 1,1 86,0 a43,43 0 1,1 -86,0"></path>
+              </defs>
+              <text><textPath href="#badge-circle" textLength="265" lengthAdjust="spacingAndGlyphs">MASA ARTESANAL · HORNO DE PIEDRA · </textPath></text>
+              <use href="#i-star" x="41" y="41" width="38" height="38"></use>
+            </svg>
+          </div>
+          <div class="hero-sticker">
+            <span class="hero-sticker-top">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+              Horneada hoy
+            </span>
+            <strong>100% artesanal</strong>
+          </div>
+          <div class="hero-checker" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <div class="container hero-foot reveal">
+        <span><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg> Hecho a mano, sin atajos</span>
+        <span><svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-scooter"></use></svg> Domicilio en Bogotá · 35–45 min</span>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span>Masa artesanal</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-star"></use></svg>
+          <span>Ingredientes frescos</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-star"></use></svg>
+          <span>Horno de piedra</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-star"></use></svg>
+          <span>Pedidos por WhatsApp</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-star"></use></svg>
+        </div>
+        <div class="marquee-group">
+          <span>Masa artesanal</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-star"></use></svg>
+          <span>Ingredientes frescos</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-star"></use></svg>
+          <span>Horno de piedra</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-star"></use></svg>
+          <span>Pedidos por WhatsApp</span><svg class="icon" viewBox="0 0 24 24"><use href="#i-star"></use></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== NOSOTROS ==================== -->
+    <section class="section about" id="nosotros" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div class="about-media reveal">
+          <div class="about-photo">
+            <img src="img/nosotros.webp" width="900" height="1100" loading="lazy" decoding="async" alt="Manos extendiendo salsa de tomate sobre una masa artesanal espolvoreada con harina.">
+            <span class="about-tape" aria-hidden="true"></span>
+          </div>
+          <div class="about-stamp" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24"><use href="#i-star"></use></svg>
+            <strong>48 h</strong>
+            <span>de fermentación</span>
+          </div>
+        </div>
+
+        <div class="about-copy reveal" style="--reveal-delay: 100ms">
+          <p class="eyebrow">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+            Nuestra historia
+          </p>
+          <h2 id="about-title">Hecha a mano, <span class="text-red">como antes.</span></h2>
+          <p>Retro Pizza nació en 2014 con una idea sencilla: recuperar el sabor de las pizzas de barrio, esas que se comparten sin prisa. Desde entonces amasamos cada día, fermentamos la masa 48 horas y horneamos en piedra.</p>
+          <p>No usamos atajos. Elegimos tomates maduros, mozzarella fresca y hierbas de mercado. El resto es paciencia, música buena y el ruido feliz de una mesa llena.</p>
+
+          <ul class="check-list">
+            <li>
+              <span class="check-icon" aria-hidden="true"><svg class="icon icon--line" viewBox="0 0 24 24"><use href="#i-check"></use></svg></span>
+              <div><strong>Masa madre de 48 horas.</strong> Ligera, digerible y con ese borde crujiente que no se negocia.</div>
+            </li>
+            <li>
+              <span class="check-icon" aria-hidden="true"><svg class="icon icon--line" viewBox="0 0 24 24"><use href="#i-check"></use></svg></span>
+              <div><strong>Ingredientes de mercado.</strong> Compramos fresco y en pequeño, para que cada pizza sepa a lo que debe.</div>
+            </li>
+            <li>
+              <span class="check-icon" aria-hidden="true"><svg class="icon icon--line" viewBox="0 0 24 24"><use href="#i-check"></use></svg></span>
+              <div><strong>Horno de piedra.</strong> Fuego alto, harina y unos minutos de magia. Nada de prisas.</div>
+            </li>
+          </ul>
+
+          <div class="about-signature">
+            <span class="signature-mark" aria-hidden="true">RP</span>
+            <p><strong>La familia Retro Pizza</strong><span>Cocina de barrio desde 2014 · Datos de ejemplo</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MENÚ ==================== -->
+    <section class="section menu" id="menu" aria-labelledby="menu-title">
+      <div class="container">
+        <div class="menu-head">
+          <div class="section-head section-head--left">
+            <p class="eyebrow">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+              El menú
+            </p>
+            <h2 id="menu-title">Clásicos que <span class="text-red">nunca fallan.</span></h2>
+            <p>Seis pizzas para todos los antojos. Todas con masa artesanal, salsa de tomate y queso que se estira de verdad.</p>
+          </div>
+          <p class="menu-price-note">Precios en pesos colombianos (COP)<br>IVA incluido · Imágenes de referencia</p>
+        </div>
+
+        <div class="menu-grid">
+          <article class="menu-card reveal">
+            <div class="card-media">
+              <img src="img/margarita.webp" width="800" height="600" loading="lazy" decoding="async" alt="Pizza Margarita con salsa de tomate, mozzarella fresca y hojas de albahaca.">
+              <span class="card-badge">La clásica</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Pizza Margarita</h3>
+                <span class="price">$24.000</span>
+              </div>
+              <p class="card-desc">Salsa de tomate, mozzarella fresca, albahaca y aceite de oliva. La sencillez que lo dice todo.</p>
+              <button class="btn btn--card card-btn" type="button" data-order-product="pizza-margarita" aria-label="Pedir Pizza Margarita">
+                Pedir <svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="menu-card reveal">
+            <div class="card-media">
+              <img src="img/pepperoni.webp" width="800" height="600" loading="lazy" decoding="async" alt="Pizza Pepperoni con rodajas de pepperoni crujiente y queso derretido.">
+              <span class="card-badge card-badge--red">La favorita</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Pizza Pepperoni</h3>
+                <span class="price">$28.000</span>
+              </div>
+              <p class="card-desc">Doble pepperoni, mozzarella y un toque de orégano. Picante justo, felicidad completa.</p>
+              <button class="btn btn--card card-btn" type="button" data-order-product="pizza-pepperoni" aria-label="Pedir Pizza Pepperoni">
+                Pedir <svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="menu-card reveal">
+            <div class="card-media">
+              <img src="img/hawaiana.webp" width="800" height="600" loading="lazy" decoding="async" alt="Pizza Hawaiana con jamón ahumado, trozos de piña y mozzarella gratinada.">
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Pizza Hawaiana</h3>
+                <span class="price">$28.000</span>
+              </div>
+              <p class="card-desc">Jamón ahumado, piña caramelizada y mozzarella. Sí, la polémica más rica del menú.</p>
+              <button class="btn btn--card card-btn" type="button" data-order-product="pizza-hawaiana" aria-label="Pedir Pizza Hawaiana">
+                Pedir <svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="menu-card reveal">
+            <div class="card-media">
+              <img src="img/cuatro-quesos.webp" width="800" height="600" loading="lazy" decoding="async" alt="Pizza Cuatro Quesos gratinada con mozzarella, parmesano, azul y fontina.">
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Pizza Cuatro Quesos</h3>
+                <span class="price">$32.000</span>
+              </div>
+              <p class="card-desc">Mozzarella, parmesano, azul y fontina sobre base blanca. Para los que aman el queso sin filtro.</p>
+              <button class="btn btn--card card-btn" type="button" data-order-product="pizza-cuatro-quesos" aria-label="Pedir Pizza Cuatro Quesos">
+                Pedir <svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="menu-card reveal">
+            <div class="card-media">
+              <img src="img/carnes.webp" width="800" height="600" loading="lazy" decoding="async" alt="Pizza Carnes con pepperoni, salchicha italiana, tocineta y carne sazonada.">
+              <span class="card-badge">Para compartir</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Pizza Carnes</h3>
+                <span class="price">$35.000</span>
+              </div>
+              <p class="card-desc">Pepperoni, salchicha italiana, tocineta y carne sazonada. La favorita de las mesas grandes.</p>
+              <button class="btn btn--card card-btn" type="button" data-order-product="pizza-carnes" aria-label="Pedir Pizza Carnes">
+                Pedir <svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </button>
+            </div>
+          </article>
+
+          <article class="menu-card reveal">
+            <div class="card-media">
+              <img src="img/vegetariana.webp" width="800" height="600" loading="lazy" decoding="async" alt="Pizza Vegetariana con pimientos, champiñones, cebolla roja, aceitunas y tomate cherry.">
+              <span class="card-badge card-badge--red">Veggie</span>
+            </div>
+            <div class="card-body">
+              <div class="card-title-row">
+                <h3>Pizza Vegetariana</h3>
+                <span class="price">$27.000</span>
+              </div>
+              <p class="card-desc">Pimientos, champiñones, cebolla roja, aceitunas y tomate cherry. Color, textura y cero aburrimiento.</p>
+              <button class="btn btn--card card-btn" type="button" data-order-product="pizza-vegetariana" aria-label="Pedir Pizza Vegetariana">
+                Pedir <svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg>
+              </button>
+            </div>
+          </article>
+        </div>
+
+        <p class="menu-note">
+          <svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"></use></svg>
+          Todos los pedidos se confirman por WhatsApp. Las imágenes son de referencia y deben reemplazarse por fotografías propias.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== BENEFICIOS ==================== -->
+    <section class="section benefits" id="beneficios" aria-labelledby="benefits-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+            Lo que nos hace distintos
+          </p>
+          <h2 id="benefits-title">Tres razones para <span class="text-red">volver.</span></h2>
+          <p>Sin secretos raros: buenos ingredientes, tiempo y ganas de que la pases bien.</p>
+        </div>
+
+        <div class="benefit-grid">
+          <article class="benefit-card reveal">
+            <span class="benefit-num" aria-hidden="true">01</span>
+            <span class="benefit-icon" aria-hidden="true"><svg class="icon icon--line" viewBox="0 0 24 24"><use href="#i-leaf"></use></svg></span>
+            <h3>Ingredientes frescos</h3>
+            <p>Tomates maduros, queso del día y verduras que se ven felices. Nada congelado, nada de atajos.</p>
+          </article>
+          <article class="benefit-card reveal">
+            <span class="benefit-num" aria-hidden="true">02</span>
+            <span class="benefit-icon" aria-hidden="true"><svg class="icon icon--line" viewBox="0 0 24 24"><use href="#i-wheat"></use></svg></span>
+            <h3>Masa artesanal</h3>
+            <p>Fermentamos 48 horas y estiramos a mano. El resultado: una base ligera, crujiente y con carácter.</p>
+          </article>
+          <article class="benefit-card reveal">
+            <span class="benefit-num" aria-hidden="true">03</span>
+            <span class="benefit-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><use href="#i-whatsapp"></use></svg></span>
+            <h3>Pedidos por WhatsApp</h3>
+            <p>Arma tu pedido, envíalo y listo. Te confirmamos al instante y lo tienes caliente en tu puerta.</p>
+          </article>
+        </div>
+
+        <div class="benefit-banner reveal">
+          <p><strong>¿Antojo a domicilio?</strong><span>Pide por WhatsApp en menos de 2 minutos.</span></p>
+          <a class="btn btn--yellow" href="#pedido">
+            Armar mi pedido
+            <svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROMOCIONES ==================== -->
+    <section class="section promo" id="promociones" aria-labelledby="promo-title">
+      <div class="container">
+        <div class="promo-card reveal">
+          <div class="promo-copy">
+            <span class="promo-kicker">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+              Oferta de la semana
+            </span>
+            <h2 id="promo-title">Combo <span>Dúo Retro</span></h2>
+            <p class="promo-sub">Dos pizzas medianas + una bebida de 1,5 L para compartir (o no).</p>
+            <ul class="promo-list">
+              <li><svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg> Elige 2 sabores de la carta.</li>
+              <li><svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg> Bebida de 1,5 L a elección.</li>
+              <li><svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg> Domicilio gratis incluido.</li>
+            </ul>
+            <div class="promo-price">
+              <span class="promo-old">$54.000</span>
+              <strong>$46.900</strong>
+              <span class="promo-save">Ahorras $7.100</span>
+            </div>
+            <button class="btn btn--yellow btn--lg" type="button" data-order-product="combo-duo">
+              Pedir este combo
+              <svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </button>
+            <p class="promo-fine">Válido de lunes a jueves, hasta agotar existencias. No acumulable con otras promociones. Precio y condiciones de ejemplo.</p>
+          </div>
+
+          <div class="promo-art" aria-hidden="true">
+            <div class="promo-rays"></div>
+            <div class="promo-plate promo-plate--1">
+              <img src="img/margarita.webp" width="800" height="600" loading="lazy" decoding="async" alt="">
+            </div>
+            <div class="promo-plate promo-plate--2">
+              <img src="img/pepperoni.webp" width="800" height="600" loading="lazy" decoding="async" alt="">
+            </div>
+            <svg class="promo-drink" viewBox="0 0 120 190" aria-hidden="true">
+              <path d="M69 44 L88 4" fill="none" stroke="#292421" stroke-width="9" stroke-linecap="round"/>
+              <path d="M22 42 H98 L87 174 H33 Z" fill="#FFF3DF" stroke="#292421" stroke-width="6" stroke-linejoin="round"/>
+              <path d="M22 42 H98 L94 72 H26 Z" fill="#F2B544" stroke="#292421" stroke-width="6" stroke-linejoin="round"/>
+              <path d="M30 95 H90" stroke="#C62828" stroke-width="14"/>
+              <path d="M34 123 H86" stroke="#F2B544" stroke-width="9"/>
+              <circle cx="49" cy="145" r="7" fill="#C62828"/>
+              <circle cx="68" cy="152" r="5" fill="#C62828"/>
+              <circle cx="59" cy="132" r="4" fill="#C62828"/>
+            </svg>
+            <div class="promo-starburst">
+              <span>AHORRA<br><strong>$7.100</strong></span>
+            </div>
+            <div class="promo-checker"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GALERÍA ==================== -->
+    <section class="section gallery" id="galeria" aria-labelledby="gallery-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+            Dentro de Retro Pizza
+          </p>
+          <h2 id="gallery-title">Un poco de <span class="text-red">nuestra vida.</span></h2>
+          <p>El horno encendido, la masa reposando y las mesas que se llenan. Bienvenido a la cocina.</p>
+        </div>
+
+        <div class="gallery-grid">
+          <figure class="gallery-item gallery-item--wide reveal">
+            <img src="img/galeria-horno.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Pizzaiolo introduciendo una pizza en un horno de piedra con fuego alto.">
+            <figcaption><span>01</span> El horno de piedra</figcaption>
+          </figure>
+          <figure class="gallery-item gallery-item--tall reveal">
+            <img src="img/servicio-01.webp" width="960" height="1200" loading="lazy" decoding="async" alt="Interior cálido de la pizzería con mesas de madera, ladrillo y asientos oscuros.">
+            <figcaption><span>02</span> Nuestro rincón favorito</figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="img/galeria-masa.webp" width="720" height="540" loading="lazy" decoding="async" alt="Tres bolas de masa madre reposando sobre una superficie enharinada.">
+            <figcaption><span>03</span> Masa que espera su momento</figcaption>
+          </figure>
+          <figure class="gallery-item reveal">
+            <img src="img/galeria-amigos.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Amigos compartiendo porciones de pizza alrededor de una mesa.">
+            <figcaption><span>04</span> La mesa se comparte</figcaption>
+          </figure>
+        </div>
+
+        <p class="gallery-note">
+          <svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"></use></svg>
+          Fotografías provisionales de referencia. Reemplázalas por imágenes propias del local y de las pizzas.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== TESTIMONIOS ==================== -->
+    <section class="section testimonials" id="testimonios" aria-labelledby="testimonials-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+            Lo que se dice en la barra
+          </p>
+          <h2 id="testimonials-title">Opiniones con <span class="text-red">sabor a barrio.</span></h2>
+          <p class="testimonial-disclaimer">
+            <svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"></use></svg>
+            Tres testimonios ficticios creados para esta demostración. No corresponden a clientes reales.
+          </p>
+        </div>
+
+        <div class="testimonial-grid">
+          <figure class="testimonial-card reveal">
+            <div class="testimonial-top">
+              <span class="rating-stars" role="img" aria-label="5 de 5 estrellas">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+              </span>
+              <span class="fake-tag">Opinión ficticia</span>
+            </div>
+            <blockquote>
+              <p>“La margarita es mi prueba de fuego: si está buena, lo demás también. Esta pasa con honores. El borde crujiente y la albahaca fresca hacen la diferencia.”</p>
+            </blockquote>
+            <figcaption class="testimonial-author">
+              <span class="avatar" aria-hidden="true">CR</span>
+              <span><strong>Camila R.</strong><span>29 años · Clienta ficticia</span></span>
+            </figcaption>
+          </figure>
+
+          <figure class="testimonial-card reveal">
+            <div class="testimonial-top">
+              <span class="rating-stars" role="img" aria-label="5 de 5 estrellas">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+              </span>
+              <span class="fake-tag">Opinión ficticia</span>
+            </div>
+            <blockquote>
+              <p>“Pedimos el combo Dúo Retro para ver una película y llegó caliente, bien empacado y con la bebida bien fría. Repetimos seguro.”</p>
+            </blockquote>
+            <figcaption class="testimonial-author">
+              <span class="avatar" aria-hidden="true">AM</span>
+              <span><strong>Andrés M.</strong><span>34 años · Cliente ficticio</span></span>
+            </figcaption>
+          </figure>
+
+          <figure class="testimonial-card reveal">
+            <div class="testimonial-top">
+              <span class="rating-stars" role="img" aria-label="5 de 5 estrellas">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+              </span>
+              <span class="fake-tag">Opinión ficticia</span>
+            </div>
+            <blockquote>
+              <p>“Me gusta el ambiente: luces cálidas, música bajita y una pizza que sabe a domingo. Es de esos lugares que uno recomienda sin pensarlo.”</p>
+            </blockquote>
+            <figcaption class="testimonial-author">
+              <span class="avatar" aria-hidden="true">VG</span>
+              <span><strong>Valentina G.</strong><span>26 años · Clienta ficticia</span></span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACTO ==================== -->
+    <section class="section contact" id="contacto" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-head">
+          <p class="eyebrow">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+            Contacto
+          </p>
+          <h2 id="contact-title">Ven por una <span class="text-red">rebanada.</span></h2>
+          <p>Estamos en el barrio, a un mensaje de distancia. Estos datos son de ejemplo y están listos para reemplazar.</p>
+        </div>
+
+        <div class="contact-grid">
+          <article class="contact-card reveal">
+            <span class="contact-icon" aria-hidden="true"><svg class="icon icon--line" viewBox="0 0 24 24"><use href="#i-phone"></use></svg></span>
+            <h3>Llámanos o escríbenos</h3>
+            <p><a class="contact-phone" href="tel:+573001234567">+57 300 123 4567</a></p>
+            <p class="contact-note">Teléfono de ejemplo · WhatsApp disponible</p>
+            <a class="text-link" href="https://wa.me/573001234567" target="_blank" rel="noopener noreferrer">
+              Escribir por WhatsApp
+              <svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </a>
+          </article>
+
+          <article class="contact-card reveal">
+            <span class="contact-icon" aria-hidden="true"><svg class="icon icon--line" viewBox="0 0 24 24"><use href="#i-clock"></use></svg></span>
+            <h3>Horario de atención</h3>
+            <dl class="hours-list">
+              <div><dt>Lunes a jueves</dt><dd>12:00 – 22:00</dd></div>
+              <div><dt>Viernes y sábado</dt><dd>12:00 – 23:00</dd></div>
+              <div><dt>Domingo</dt><dd>12:00 – 21:00</dd></div>
+            </dl>
+            <p class="contact-note">Cocina abierta hasta 30 min antes del cierre.</p>
+          </article>
+
+          <article class="contact-card reveal">
+            <span class="contact-icon" aria-hidden="true"><svg class="icon icon--line" viewBox="0 0 24 24"><use href="#i-pin"></use></svg></span>
+            <h3>Ubicación</h3>
+            <address>Cra. 45 #12-34<br>Barrio Ejemplo, Bogotá<br><span class="contact-note">Dirección ficticia</span></address>
+            <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Cra.%2045%20%2312-34%20Bogot%C3%A1" target="_blank" rel="noopener noreferrer">
+              Ver en Google Maps
+              <svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg>
+            </a>
+          </article>
+        </div>
+
+        <div class="contact-social reveal">
+          <div>
+            <strong>Síguenos y entérate de la promo del mes.</strong>
+            <span>@retropizza.ejemplo · redes de ejemplo</span>
+          </div>
+          <div class="social-links">
+            <a class="social-link" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Retro Pizza (enlace de ejemplo)">
+              <svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-instagram"></use></svg>
+            </a>
+            <a class="social-link" href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Retro Pizza (enlace de ejemplo)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-facebook"></use></svg>
+            </a>
+            <a class="social-link" href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok de Retro Pizza (enlace de ejemplo)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tiktok"></use></svg>
+            </a>
+            <a class="social-link" href="https://wa.me/573001234567" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de Retro Pizza (enlace de ejemplo)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+            </a>
+          </div>
+        </div>
+
+        <p class="demo-banner">
+          <svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-info"></use></svg>
+          Los datos de contacto, la dirección, el horario y las redes son ficticios. Reemplázalos por los datos reales antes de publicar.
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== PEDIDO ==================== -->
+    <section class="section order" id="pedido" aria-labelledby="order-title">
+      <div class="container">
+        <div class="section-head order-head">
+          <p class="eyebrow">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+            Pedidos
+          </p>
+          <h2 id="order-title">Arma tu pedido <span>en un minuto.</span></h2>
+          <p>Elige, completa tus datos y envía. Abriremos WhatsApp con el mensaje listo para que lo confirmes.</p>
+        </div>
+
+        <div class="order-layout">
+          <form class="order-form" id="order-form" novalidate>
+            <p class="form-required-note">Los campos con <span class="required" aria-hidden="true">*</span> son obligatorios.</p>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="nombre">Nombre completo <span class="required" aria-hidden="true">*</span></label>
+                <input type="text" id="nombre" name="nombre" autocomplete="name" required minlength="3" maxlength="60" placeholder="Ej. Laura Martínez" aria-describedby="nombre-error">
+                <p class="field-error" id="nombre-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label for="telefono">Teléfono / WhatsApp <span class="required" aria-hidden="true">*</span></label>
+                <div class="input-with-prefix">
+                  <span aria-hidden="true">+57</span>
+                  <input type="tel" id="telefono" name="telefono" autocomplete="tel" inputmode="numeric" required pattern="[0-9]{10}" maxlength="12" placeholder="300 123 4567" aria-describedby="telefono-help telefono-error">
+                </div>
+                <p class="field-help" id="telefono-help">10 dígitos, sin espacios.</p>
+                <p class="field-error" id="telefono-error" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="producto">Producto o promoción <span class="required" aria-hidden="true">*</span></label>
+                <div class="select-wrap">
+                  <select id="producto" name="producto" required aria-describedby="producto-error">
+                    <option value="">Selecciona una opción</option>
+                    <optgroup label="Pizzas">
+                      <option value="pizza-margarita">Pizza Margarita — $24.000</option>
+                      <option value="pizza-pepperoni">Pizza Pepperoni — $28.000</option>
+                      <option value="pizza-hawaiana">Pizza Hawaiana — $28.000</option>
+                      <option value="pizza-cuatro-quesos">Pizza Cuatro Quesos — $32.000</option>
+                      <option value="pizza-carnes">Pizza Carnes — $35.000</option>
+                      <option value="pizza-vegetariana">Pizza Vegetariana — $27.000</option>
+                    </optgroup>
+                    <optgroup label="Promociones">
+                      <option value="combo-duo">Combo Dúo Retro (2 pizzas medianas + bebida) — $46.900</option>
+                    </optgroup>
+                  </select>
+                </div>
+                <p class="field-error" id="producto-error" aria-live="polite"></p>
+              </div>
+
+              <div class="field">
+                <label for="cantidad">Cantidad <span class="required" aria-hidden="true">*</span></label>
+                <div class="qty-control">
+                  <button class="qty-btn" type="button" data-qty="-1" aria-label="Disminuir cantidad">
+                    <svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-minus"></use></svg>
+                  </button>
+                  <input type="number" id="cantidad" name="cantidad" min="1" max="20" step="1" value="1" inputmode="numeric" required aria-describedby="cantidad-help cantidad-error">
+                  <button class="qty-btn" type="button" data-qty="1" aria-label="Aumentar cantidad">
+                    <svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-plus"></use></svg>
+                  </button>
+                </div>
+                <p class="field-help" id="cantidad-help">Máximo 20 unidades por pedido.</p>
+                <p class="field-error" id="cantidad-error" aria-live="polite"></p>
+              </div>
+            </div>
+
+            <fieldset class="field delivery-fieldset" aria-describedby="entrega-error">
+              <legend>Modalidad de entrega <span class="required" aria-hidden="true">*</span></legend>
+              <div class="delivery-options">
+                <label class="delivery-option">
+                  <input class="delivery-option__input" type="radio" name="entrega" value="domicilio" checked required>
+                  <span class="delivery-card">
+                    <svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-scooter"></use></svg>
+                    <span class="delivery-text"><strong>Domicilio</strong><small>35–45 min · $5.000</small></span>
+                    <span class="radio-dot" aria-hidden="true"></span>
+                  </span>
+                </label>
+                <label class="delivery-option">
+                  <input class="delivery-option__input" type="radio" name="entrega" value="recoger" required>
+                  <span class="delivery-card">
+                    <svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-store"></use></svg>
+                    <span class="delivery-text"><strong>Recoger en el local</strong><small>Listo en 20–25 min</small></span>
+                    <span class="radio-dot" aria-hidden="true"></span>
+                  </span>
+                </label>
+              </div>
+              <p class="field-error" id="entrega-error" aria-live="polite"></p>
+            </fieldset>
+
+            <div class="field" id="direccion-field">
+              <label for="direccion">Dirección de entrega <span class="required" aria-hidden="true">*</span></label>
+              <input type="text" id="direccion" name="direccion" autocomplete="address-line1" required minlength="8" maxlength="120" placeholder="Ej. Calle 12 #34-56, apto 201, barrio Ejemplo" aria-describedby="direccion-help direccion-error">
+              <p class="field-help" id="direccion-help">Incluye barrio y referencias. Domicilio gratis desde $60.000.</p>
+              <p class="field-error" id="direccion-error" aria-live="polite"></p>
+            </div>
+
+            <div class="field">
+              <label for="notas">Notas para la cocina <span class="optional">(opcional)</span></label>
+              <textarea id="notas" name="notas" rows="3" maxlength="200" placeholder="Ej. Sin cebolla, cortar en 8 porciones..." aria-describedby="notas-help"></textarea>
+              <p class="field-help" id="notas-help">Máximo 200 caracteres.</p>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn--primary btn--lg btn--full" type="submit">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+                <span>Enviar pedido por WhatsApp</span>
+                <span class="submit-total" id="submit-total"></span>
+              </button>
+              <p class="form-privacy">
+                <svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-lock"></use></svg>
+                Se abrirá WhatsApp con tu pedido. No almacenamos tus datos en este sitio.
+              </p>
+            </div>
+
+            <div class="form-status" id="form-status" role="status" aria-live="polite" hidden></div>
+            <p class="sr-only" id="order-announcement" role="status" aria-live="polite"></p>
+          </form>
+
+          <aside class="order-summary" aria-labelledby="summary-title">
+            <div class="summary-card">
+              <h3 id="summary-title">Tu pedido</h3>
+              <div class="summary-product">
+                <span class="summary-thumb">
+                  <svg class="icon summary-placeholder" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+                  <img id="summary-img" src="img/margarita.webp" width="72" height="72" alt="" hidden>
+                </span>
+                <span class="summary-product-copy">
+                  <strong id="summary-name">Elige un producto</strong>
+                  <span id="summary-qty">Aún no has elegido</span>
+                </span>
+              </div>
+
+              <dl class="summary-lines">
+                <div><dt>Subtotal</dt><dd id="summary-subtotal">$0</dd></div>
+                <div><dt>Domicilio</dt><dd id="summary-delivery">—</dd></div>
+                <div class="summary-total"><dt>Total estimado</dt><dd id="summary-total">$0</dd></div>
+              </dl>
+
+              <p class="summary-note" id="summary-note">Elige un producto para ver el total y el costo de domicilio.</p>
+              <span class="summary-badge">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"></use></svg>
+                Pago contra entrega
+              </span>
+              <p class="summary-fine">Precios en COP. El pedido se confirma por WhatsApp.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-checker" aria-hidden="true"></div>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand-col">
+          <a class="footer-brand" href="#inicio">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-star"></use></svg>
+            <span>Retro Pizza</span>
+          </a>
+          <p class="footer-slogan">El buen sabor nunca pasa de moda.</p>
+          <p class="footer-blurb">Pizzas artesanales hechas con masa madre, ingredientes frescos y muchas ganas. Bogotá, Colombia.</p>
+          <div class="footer-social" role="group" aria-label="Redes sociales de ejemplo">
+            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram de Retro Pizza (ejemplo)">
+              <svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-instagram"></use></svg>
+            </a>
+            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" aria-label="Facebook de Retro Pizza (ejemplo)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-facebook"></use></svg>
+            </a>
+            <a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok de Retro Pizza (ejemplo)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-tiktok"></use></svg>
+            </a>
+            <a href="https://wa.me/573001234567" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp de Retro Pizza (ejemplo)">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-whatsapp"></use></svg>
+            </a>
+          </div>
+        </div>
+
+        <nav class="footer-col" aria-label="Enlaces del pie de página">
+          <h2 class="footer-title">Explora</h2>
+          <ul class="footer-links">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#nosotros">Nosotros</a></li>
+            <li><a href="#menu">Menú</a></li>
+            <li><a href="#beneficios">Beneficios</a></li>
+            <li><a href="#promociones">Promociones</a></li>
+            <li><a href="#galeria">Galería</a></li>
+            <li><a href="#pedido">Hacer un pedido</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-col">
+          <h2 class="footer-title">Visítanos</h2>
+          <address>
+            Cra. 45 #12-34<br>
+            Barrio Ejemplo, Bogotá<br>
+            <span class="footer-muted">Dirección ficticia</span>
+          </address>
+          <p><a href="tel:+573001234567">+57 300 123 4567</a></p>
+          <p class="footer-muted">Lun–Jue 12:00–22:00<br>Vie–Sáb 12:00–23:00 · Dom 12:00–21:00</p>
+          <a class="footer-cta" href="#pedido">Pedir ahora <svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© <span id="year">2026</span> Retro Pizza. Todos los derechos reservados.</p>
+        <p class="footer-demo">Sitio ficticio de demostración · Datos e imágenes de ejemplo · Créditos en el README.</p>
+        <a class="back-to-top" href="#inicio">
+          Volver arriba
+          <svg class="icon icon--line" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-chevron-up"></use></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/script.js" defer></script>
+</body>
+</html>

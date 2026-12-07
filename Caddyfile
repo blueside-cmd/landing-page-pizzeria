@@ -1,0 +1,38 @@
+{
+	admin off
+	auto_https off
+}
+
+# Railway asigna el puerto mediante la variable PORT.
+:{$PORT:8080} {
+	root * /srv
+	encode zstd gzip
+
+	# Salud para la plataforma
+	respond /healthz "ok" 200
+
+	# Cabeceras de seguridad
+	header {
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		Permissions-Policy "camera=(), microphone=(), geolocation=()"
+		Cross-Origin-Opener-Policy "same-origin"
+		-Server
+	}
+
+	# Imágenes y tipografías cambian poco: caché de 30 días
+	@media path /img/* /fonts/*
+	header @media Cache-Control "public, max-age=2592000"
+
+	# CSS y JS sin hash en el nombre: revalidar cada hora
+	@code path /css/* /js/*
+	header @code Cache-Control "public, max-age=3600, must-revalidate"
+
+	# El HTML siempre se revalida
+	@document path / /index.html
+	header @document Cache-Control "no-cache"
+
+	# Servidor estático; las rutas inexistentes devuelven 404
+	file_server
+}
